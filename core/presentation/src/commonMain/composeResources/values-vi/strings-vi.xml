@@ -1284,9 +1284,9 @@
     <string name="feed_category_ai">AI</string>
     <string name="feed_category_privacy">Riêng tư</string>
     <string name="feed_category_networking">Mạng</string>
-    <string name="feed_category_media">Vật chứa</string>
+    <string name="feed_category_media">Đa phương tiện</string>
     <string name="feed_category_social">Xã hội</string>
-    <string name="feed_category_reading">Đang đọc</string>
+    <string name="feed_category_reading">Đọc sách</string>
     <string name="feed_category_tools">Công cụ</string>
     <string name="cd_more_actions">Thêm hành động</string>
     <string name="no_build_for_this_device">Không xây dựng cho thiết bị này</string>
