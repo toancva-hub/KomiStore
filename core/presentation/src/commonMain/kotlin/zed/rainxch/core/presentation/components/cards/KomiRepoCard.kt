@@ -1,6 +1,13 @@
 package zed.rainxch.core.presentation.components.cards
 
 import androidx.compose.foundation.background
+import org.jetbrains.compose.resources.stringResource
+import zed.rainxch.githubstore.core.presentation.res.Res
+import zed.rainxch.githubstore.core.presentation.res.repo_card_read
+import zed.rainxch.githubstore.core.presentation.res.repo_card_rank_stamp
+import zed.rainxch.githubstore.core.presentation.res.repo_card_new_release
+import zed.rainxch.githubstore.core.presentation.res.repo_card_rank
+import zed.rainxch.githubstore.core.presentation.res.repo_card_new
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -280,7 +287,7 @@ fun KomiRepoCard(
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     if (!compact) {
                         KomiText(
-                            text = "Read",
+                            text = stringResource(Res.string.repo_card_read),
                             role = KomiTextRole.LabelSmall,
                             color = colors.onSurface,
                             modifier = Modifier.padding(end = 2.dp),
@@ -481,7 +488,7 @@ private fun RankStamp(
                     ),
         )
         Column(horizontalAlignment = Alignment.CenterHorizontally) {
-            KomiText(text = "NO.", role = KomiTextRole.Overline, color = colors.onPrimary)
+            KomiText(text = stringResource(Res.string.repo_card_rank_stamp), role = KomiTextRole.Overline, color = colors.onPrimary)
             KomiText(text = rank.toString().padStart(2, '0'), role = KomiTextRole.Numeral, color = colors.onPrimary)
         }
     }
@@ -525,7 +532,7 @@ private fun NewReleaseStamp(
                     .border(width = 2.dp, color = colors.outline)
                     .padding(horizontal = 7.dp, vertical = 3.dp),
         ) {
-            KomiText(text = "New Release", role = KomiTextRole.Overline, color = colors.onPrimary)
+            KomiText(text = stringResource(Res.string.repo_card_new_release), role = KomiTextRole.Overline, color = colors.onPrimary)
         }
         if (version != null) {
             KomiText(
@@ -548,9 +555,9 @@ private fun ClassicBadge(
 ) {
     val text =
         when (feed) {
-            KomiRepoCardFeed.Popular -> "No. $rank"
+            KomiRepoCardFeed.Popular -> stringResource(Res.string.repo_card_rank, rank)
             KomiRepoCardFeed.Trending -> "+${fmtCompact(dailyStars)}"
-            KomiRepoCardFeed.Release -> "New"
+            KomiRepoCardFeed.Release -> stringResource(Res.string.repo_card_new)
             KomiRepoCardFeed.Plain -> ""
         }
     val show =

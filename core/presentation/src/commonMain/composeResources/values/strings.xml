@@ -1679,4 +1679,11 @@
     <string name="reviews_moderation_dismissed_done">Reports dismissed</string>
     <string name="reviews_moderation_deleted_done">Review deleted</string>
     <string name="reviews_moderation_banned_done">Author banned from reviews</string>
+    <string name="repo_card_read">Read</string>
+    <string name="repo_card_new">New</string>
+    <string name="repo_card_rank">No. %1$d</string>
+    <string name="repo_card_rank_stamp">NO.</string>
+    <string name="repo_card_new_release">New Release</string>
+    <string name="tweaks_headline_personality">Personality</string>
+    <string name="tweaks_headline_accent">Accent</string>
 </resources>

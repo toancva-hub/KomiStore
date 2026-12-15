@@ -611,7 +611,7 @@
     <string name="remove_search_history_item">Bỏ</string>
     <string name="tweaks_title">Điều chỉnh</string>
     <string name="asset_filter_label">Bộ lọc tài liệu</string>
-    <string name="asset_filter_placeholder">e.g. ente-auth</string>
+    <string name="asset_filter_placeholder">VD: ente-auth</string>
     <string name="asset_filter_help">Chỉ tài sản tương ứng mẫu này (regex) sẽ được cài đặt. Có ích cho việc đơn giản hóa con tàu đó nhiều ứng dụng.</string>
     <string name="asset_filter_invalid">regex không hợp lệ</string>
     <string name="asset_filter_no_match">Không có tài sản khớp với bộ lọc này</string>
@@ -948,12 +948,12 @@
     <string name="paper_night">Đêm</string>
     <string name="paper_nord">Mũi</string>
     <string name="appearance_section_display">Hiển thị</string>
-    <string name="tweaks_accent_crimson">CÂU HỎI</string>
-    <string name="tweaks_accent_cobalt">Cobalt</string>
+    <string name="tweaks_accent_crimson">Đỏ thẫm</string>
+    <string name="tweaks_accent_cobalt">Xanh coban</string>
     <string name="tweaks_accent_sun">Mặt trời</string>
     <string name="tweaks_accent_frost">Băng giá</string>
-    <string name="tweaks_accent_mono">Đơn kênh</string>
-    <string name="tweaks_accent_wallpaper">Màu giấy</string>
+    <string name="tweaks_accent_mono">Đơn sắc</string>
+    <string name="tweaks_accent_wallpaper">Màu theo hình nền</string>
     <string name="auth_more_signin_options">Thêm các tùy chọn đăng nhập</string>
     <string name="auth_hide_signin_options">Ẩn tùy chọn</string>
     <string name="tweaks_sources_platforms_title">Phát hiện nền tảng</string>
@@ -1421,4 +1421,11 @@
     <string name="reviews_moderation_dismissed_done">Báo cáo giải tán</string>
     <string name="reviews_moderation_deleted_done">Xem trước</string>
     <string name="reviews_moderation_banned_done">Tác giả bị cấm xem xét</string>
+    <string name="repo_card_read">Xem</string>
+    <string name="repo_card_new">Mới</string>
+    <string name="repo_card_rank">Hạng %1$d</string>
+    <string name="repo_card_rank_stamp">HẠNG</string>
+    <string name="repo_card_new_release">Bản mới</string>
+    <string name="tweaks_headline_personality">Phong cách</string>
+    <string name="tweaks_headline_accent">Màu nhấn</string>
 </resources>
