@@ -5,8 +5,11 @@ import androidx.lifecycle.viewModelScope
 import kotlinx.collections.immutable.toImmutableList
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.sync.Semaphore
+import kotlinx.coroutines.sync.withPermit
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.onStart
@@ -34,6 +37,7 @@ import zed.rainxch.core.domain.repository.SeenReposRepository
 import zed.rainxch.core.domain.repository.StarredRepository
 import zed.rainxch.core.domain.repository.TweaksRepository
 import zed.rainxch.core.domain.repository.UserSessionRepository
+import zed.rainxch.details.domain.repository.TranslationRepository
 import zed.rainxch.feed.domain.repository.FeedRepository
 import zed.rainxch.feed.presentation.model.toDiscoveryRepoUi
 import zed.rainxch.githubstore.core.presentation.res.Res
@@ -53,6 +57,7 @@ class FeedViewModel(
     private val browseFilterStore: BrowseFilterStore,
     private val logger: KomiStoreLogger,
     private val shareManager: ShareManager,
+    private val translationRepository: TranslationRepository,
 ) : ViewModel() {
     private var hasLoadedInitialData = false
     private var loadJob: Job? = null
@@ -72,6 +77,10 @@ class FeedViewModel(
     private var hiddenIds: Set<Long> = emptySet()
     private var isHideSeenEnabled = false
     private var currentUserLogin: String? = null
+    private val translatedDescriptions = mutableMapOf<Long, String>()
+    private val translatingDescriptions = mutableSetOf<Long>()
+    private val descriptionTranslationSemaphore = Semaphore(2)
+    private var descriptionTranslationTarget: String? = null
 
     private val _state = MutableStateFlow(FeedState(selectedPlatform = selectedPlatform))
     val state: StateFlow<FeedState> =
@@ -92,6 +101,7 @@ class FeedViewModel(
                     observeHideSeenEnabled()
                     observeFeedLayout()
                     observeBrowseFilter()
+                    observeDescriptionTranslation()
                     reload(isRefresh = false)
                     hasLoadedInitialData = true
                 }
@@ -254,6 +264,7 @@ class FeedViewModel(
                         val existing = feedRepos.mapTo(HashSet()) { it.id }
                         feedRepos + feedPage.items.filter { it.id !in existing }
                     }
+                translateDescriptions(feedPage.items)
                 nextPage = feedPage.page + 1
                 hasMore = feedPage.hasMore
                 isOffline = feedPage.isOffline
@@ -314,7 +325,58 @@ class FeedViewModel(
             isCurrentUserOwner =
                 currentUserLogin != null &&
                     owner.login.equals(currentUserLogin, ignoreCase = true),
-        )
+        ).let { card ->
+            val translated = translatedDescriptions[id]
+            if (translated.isNullOrBlank()) card else card.copy(
+                repository = card.repository.copy(description = translated),
+            )
+        }
+
+    private fun observeDescriptionTranslation() {
+        viewModelScope.launch {
+            try {
+                val enabled = tweaksRepository.getAutoTranslateEnabled().first()
+                if (!enabled) return@launch
+                val explicitTarget = tweaksRepository.getAutoTranslateTargetLang().first()
+                val appLanguage = tweaksRepository.getAppLanguage().first()
+                val target = sequenceOf(explicitTarget, appLanguage, translationRepository.getDeviceLanguageCode())
+                    .mapNotNull { it?.trim() }
+                    .firstOrNull { it.isNotEmpty() }
+                descriptionTranslationTarget = target
+                if (target != null) translateDescriptions(feedRepos)
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Throwable) {
+                logger.warn("Feed description translation setup failed: ${e.message}")
+            }
+        }
+    }
+
+    private fun translateDescriptions(repositories: List<GithubRepoSummary>) {
+        val target = descriptionTranslationTarget ?: return
+        repositories.forEach { repo ->
+            val source = repo.description?.trim().orEmpty()
+            if (source.isBlank() || repo.id in translatedDescriptions || !translatingDescriptions.add(repo.id)) return@forEach
+            viewModelScope.launch {
+                try {
+                    descriptionTranslationSemaphore.withPermit {
+                        val result = translationRepository.translate(source, target)
+                        val translated = result.translatedText.trim()
+                        if (translated.isNotEmpty() && !translated.equals(source, ignoreCase = true)) {
+                            translatedDescriptions[repo.id] = translated
+                            rebuild()
+                        }
+                    }
+                } catch (e: CancellationException) {
+                    throw e
+                } catch (e: Throwable) {
+                    logger.debug("Feed description translation failed for ${repo.fullName}: ${e.message}")
+                } finally {
+                    translatingDescriptions.remove(repo.id)
+                }
+            }
+        }
+    }
 
     private fun observeBrowseFilter() {
         viewModelScope.launch {
