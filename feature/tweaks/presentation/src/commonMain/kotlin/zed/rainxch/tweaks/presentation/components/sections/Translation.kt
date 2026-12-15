@@ -130,10 +130,15 @@ private fun TranslationTargetDropdown(
     val colors = personality.colors
     val followSystemLabel = stringResource(Res.string.language_follow_system)
     val selectedTag = state.autoTranslateTargetLang
+    val appLanguageTag = state.selectedAppLanguage
+    val appLanguageName =
+        SupportedTranslationLanguages.findByCode(appLanguageTag)?.displayName ?: appLanguageTag
     val currentLabel =
-        when (val match = SupportedTranslationLanguages.findByCode(selectedTag)) {
-            null -> followSystemLabel
-            else -> match.displayName
+        when {
+            selectedTag == null && appLanguageName != null ->
+                stringResource(Res.string.translation_auto_target_followup, appLanguageName)
+            selectedTag == null -> followSystemLabel
+            else -> SupportedTranslationLanguages.findByCode(selectedTag)?.displayName ?: selectedTag
         }
 
     Row(

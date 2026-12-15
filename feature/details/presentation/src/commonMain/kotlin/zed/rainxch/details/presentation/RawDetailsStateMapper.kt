@@ -65,6 +65,10 @@ internal fun RawDetailsState.toView(): DetailsState {
         whatsNewTranslation.visibleTranslation()?.let { translated ->
             selectedRelease?.copy(description = translated)
         } ?: selectedRelease
+    val displayedRepository =
+        repositoryDescriptionTranslation.visibleTranslation()?.let { translated ->
+            repository?.copy(description = translated)
+        } ?: repository
 
     return DetailsState(
         isLoading = isLoading,
@@ -73,7 +77,7 @@ internal fun RawDetailsState.toView(): DetailsState {
         refreshCooldownUntilEpochMs = refreshCooldownUntilEpochMs,
         errorMessage = errorMessage,
         userProfile = userProfile,
-        repository = repository,
+        repository = displayedRepository,
         primaryAsset = primaryAsset,
         installableAssets = installableAssets.toImmutableList(),
         selectedRelease = displayedWhatsNew,
@@ -111,6 +115,7 @@ internal fun RawDetailsState.toView(): DetailsState {
         whatsNewMeasuredHeightPx = whatsNewMeasuredHeightPx,
         aboutTranslation = aboutTranslation,
         whatsNewTranslation = whatsNewTranslation,
+        repositoryDescriptionTranslation = repositoryDescriptionTranslation,
         isLanguagePickerVisible = isLanguagePickerVisible,
         languagePickerTarget = languagePickerTarget,
         deviceLanguageCode = deviceLanguageCode,

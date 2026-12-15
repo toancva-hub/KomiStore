@@ -181,6 +181,7 @@ class DetailsViewModel(
     private var currentAssetName: String? = null
     private var aboutTranslationJob: Job? = null
     private var whatsNewTranslationJob: Job? = null
+    private var repositoryDescriptionTranslationJob: Job? = null
     private var reviewsJob: Job? = null
 
     // Set once the user picks a release, asset, channel or installed app; an update check then
@@ -251,6 +252,7 @@ class DetailsViewModel(
                 .collect { enabled ->
                     aboutTranslationJob?.cancel()
                     whatsNewTranslationJob?.cancel()
+                    repositoryDescriptionTranslationJob?.cancel()
                     if (enabled) {
                         maybeAutoTranslate(
                             readmeBody = _state.value.readmeMarkdown,
@@ -261,6 +263,7 @@ class DetailsViewModel(
                             it.copy(
                                 aboutTranslation = TranslationState(),
                                 whatsNewTranslation = TranslationState(),
+                                repositoryDescriptionTranslation = TranslationState(),
                             )
                         }
                     }
@@ -3410,10 +3413,38 @@ class DetailsViewModel(
         readmeBody: String?,
         releaseDescription: String?,
     ) {
-        if (readmeBody.isNullOrBlank() && releaseDescription.isNullOrBlank()) return
+        val repositoryDescription = _state.value.repository?.description
+        if (
+            readmeBody.isNullOrBlank() &&
+                releaseDescription.isNullOrBlank() &&
+                repositoryDescription.isNullOrBlank()
+        ) {
+            return
+        }
         viewModelScope.launch {
             val target = autoTranslateTarget() ?: return@launch
             val sourceLanguage = _state.value.readmeLanguage
+
+            val repositorySummary =
+                repositoryDescription?.takeIf { description ->
+                    shouldAutoTranslate(
+                        text = description,
+                        targetLanguage = target,
+                        sourceLanguage = null,
+                        alreadyTranslated = _state.value.repositoryDescriptionTranslation.translatedText != null,
+                    )
+                }
+            if (repositorySummary != null) {
+                repositoryDescriptionTranslationJob?.cancel()
+                repositoryDescriptionTranslationJob =
+                    translateContent(
+                        text = repositorySummary,
+                        targetLanguageCode = target,
+                        updateState = { ts -> _state.update { it.copy(repositoryDescriptionTranslation = ts) } },
+                        getCurrentState = { _state.value.repositoryDescriptionTranslation },
+                        notifyFailure = false,
+                    )
+            }
 
             val readme =
                 readmeBody?.takeIf { body ->

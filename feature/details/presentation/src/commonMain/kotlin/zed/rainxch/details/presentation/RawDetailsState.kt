@@ -69,6 +69,7 @@ internal data class RawDetailsState(
     val whatsNewMeasuredHeightPx: Float? = null,
     val aboutTranslation: TranslationState = TranslationState(),
     val whatsNewTranslation: TranslationState = TranslationState(),
+    val repositoryDescriptionTranslation: TranslationState = TranslationState(),
     val isLanguagePickerVisible: Boolean = false,
     val languagePickerTarget: TranslationTarget? = null,
     val deviceLanguageCode: String = "en",

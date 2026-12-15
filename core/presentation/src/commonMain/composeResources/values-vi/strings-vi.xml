@@ -1070,8 +1070,8 @@
     <string name="skipped_updates_unskip_action">Đừng bỏ qua</string>
     <string name="skipped_updates_unskipped_snackbar">Việc cập nhật đã bật cho %1$s</string>
     <string name="skipped_updates_unskip_failure">Không thể cập nhật sở thích nhảy qua</string>
-    <string name="translation_auto_title">Thuộc tính tự động</string>
-    <string name="translation_auto_subtitle">Tự động dịch tập tin readME và thả tự động khi mở kho. Dùng ngôn ngữ ứng dụng làm mục tiêu.</string>
+    <string name="translation_auto_title">Tự động dịch nội dung repo</string>
+    <string name="translation_auto_subtitle">Tự động dịch mô tả repo, README và ghi chú phát hành sang ngôn ngữ ứng dụng khi mở trang repo.</string>
     <string name="translation_auto_target_label">Dịch vào</string>
     <string name="translation_auto_target_followup">Theo ngôn ngữ ứng dụng (%1$s)</string>
     <string name="host_tokens_title">Huy hiệu xác thực</string>

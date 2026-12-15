@@ -329,21 +329,25 @@ class TweaksRepositoryImpl(
     }
 
     override fun getAppLanguage(): Flow<String?> =
-        gatedGetFlow<String?>(K_APP_LANGUAGE, null).map { raw ->
-            raw?.trim()?.takeIf { it.isNotEmpty() && AppLanguages.containsTag(it) }
+        gatedGetFlow<String?>(K_APP_LANGUAGE, "vi").map { raw ->
+            val tag = raw?.trim()
+            when {
+                tag.equals(APP_LANGUAGE_SYSTEM, ignoreCase = true) -> null
+                else -> tag?.takeIf { it.isNotEmpty() && AppLanguages.containsTag(it) }
+            }
         }
 
     override suspend fun setAppLanguage(tag: String?) {
         migrationDeferred.await()
         val normalized = tag?.trim().orEmpty()
         if (normalized.isEmpty() || !AppLanguages.containsTag(normalized)) {
-            ksafe.safeDelete(K_APP_LANGUAGE)
+            ksafe.safePut(K_APP_LANGUAGE, APP_LANGUAGE_SYSTEM)
         } else {
             ksafe.safePut(K_APP_LANGUAGE, normalized)
         }
     }
 
-    override fun getAutoTranslateEnabled(): Flow<Boolean> = gatedGetFlow(K_AUTO_TRANSLATE_ENABLED, false)
+    override fun getAutoTranslateEnabled(): Flow<Boolean> = gatedGetFlow(K_AUTO_TRANSLATE_ENABLED, true)
 
     override suspend fun setAutoTranslateEnabled(enabled: Boolean) {
         migrationDeferred.await()
@@ -600,6 +604,7 @@ class TweaksRepositoryImpl(
         private const val K_MS_KEY = "microsoft_translator_key"
         private const val K_MS_REGION = "microsoft_translator_region"
         private const val K_APP_LANGUAGE = "app_language"
+        private const val APP_LANGUAGE_SYSTEM = "system"
         private const val K_AUTO_TRANSLATE_ENABLED = "auto_translate_enabled"
         private const val K_AUTO_TRANSLATE_TARGET = "auto_translate_target_lang"
         private const val K_EXTERNAL_IMPORT_ENABLED = "external_import_enabled"
