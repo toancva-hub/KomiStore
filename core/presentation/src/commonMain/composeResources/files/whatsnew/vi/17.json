@@ -1,0 +1,39 @@
+{
+  "versionCode": 17,
+  "versionName": "1.8.2",
+  "releaseDate": "2026-05-13",
+  "showAsSheet": true,
+  "sections": [
+    {
+      "type": "NEW",
+      "bullets": [
+        "Bỏ qua cập nhật mỗi ứng dụng — làm im lặng phù hiệu cập nhật cho bất kỳ ứng dụng nào bạn không muốn cập nhật.",
+        "Bỏ qua một bản cập nhật cụ thể — xua đuổi một bản phát hành đơn nếu đó là một dấu nhắc dương tính giả; bạn sẽ được ghi lại khi một người mới hạ cánh.",
+        "Bây giờ những người dùng Anatch có thể cài đặt thông qua rễ — Magissk, KernelSU, và bây giờ không cần Shizuku hay Dhizuku.",
+        "Tìm kiếm trong Starred và Favourites — nhanh chóng lọc các danh sách dài bằng tên, chủ, mô tả hoặc ngôn ngữ.",
+        "Phù hiệu tự đăng ký — khi bạn đã ký, hãy lấy thẻ kiểm tra về nhà và tìm kiếm.",
+        "Ẩn kho chứa — ấn bản ghi chép dài bất cứ lá bài nào về nhà hoặc tìm kiếm để giấu nó đi. Nếu bạn đã cài đặt nó vào thư viện của bạn.",
+        "Trình chọn bản phát hành Multi-OS — bật/tắt trình bày tất cả các nền tảng trên bộ chọn tài sản để lấy Andie APKs từ màn hình hoặc Linux .debs từ điện thoại của bạn. Tải về các tập tin khác trên trình duyệt để lưu vào việc truyền."
+      ]
+    },
+    {
+      "type": "FIXED",
+      "bullets": [
+        "Bây giờ các ứng dụng chưa cài đặt biến mất khỏi danh sách theo dõi ngay cả khi bị gỡ bỏ khỏi Trung tâm hệ thống.",
+        "Phát hiện phiên bản tốt hơn — phát hành cùng một phiên bản số nhưng tàu độc lập không còn được đánh dấu là 'đã cài đặt'.",
+        "Cập nhật nhiều ứng dụng trong một hàng ngay bây giờ hoạt động một cách đáng tin cậy — cài đặt tuần tự hóa vì vậy mỗi ứng dụng hiển thị các APK đúng trong hộp thoại hệ thống. Ứng dụng phiên bản màn hình cũng đồng bộ sau mỗi cài đặt.",
+        "Tự động cập nhật APK đúng khi một con tàu thả tự do vừa là biến thể F-Dero — không còn vô tình cài đặt một ứng dụng anh em với một mã nhận dạng gói khác nữa.",
+        "Tìm kiếm không còn hiển thị một kết quả đếm trên một danh sách rỗng — khi 'Hide see' lọc ra mỗi hit, màn hình bây giờ giải thích lý do tại sao và cung cấp một lần khởi động lại.",
+        "Phát hiện tín hiệu đồng phát hiện — ngày tháng tự động không còn lỗi một ứng dụng khác được vận chuyển từ cùng một vị trí (v. d. APP APP B) cho một phiên bản cao hơn của cái được theo dõi."
+      ]
+    },
+    {
+      "type": "IMPROVED",
+      "bullets": [
+        "Có thêm những bản cập nhật đáng tin cậy hơn về Oppo, OnePlus, Realme, Tiểumi, vivo và Honor — Tweaks bây giờ đưa ra một đường tắt tối ưu và các nhân viên cập nhật chạy với ưu tiên cao nhất.",
+        "Dhizuku im lặng cài đặt trên amero 14+ — ứng dụng bây giờ tự động lặp lại mà không cần cài đặt khi nào hệ thống sẽ yêu cầu một cú gõ lại.",
+        "Điểm huấn luyện lần đầu tiên trên chip giải phóng hàng loạt - giải thích làm thế nào để chuyển đổi giữa ổn định và thử nghiệm, trên bề mặt người dùng bật lên bị mất."
+      ]
+    }
+  ]
+}

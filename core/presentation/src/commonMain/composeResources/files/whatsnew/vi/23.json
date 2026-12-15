@@ -1,0 +1,28 @@
+{
+  "versionCode": 23,
+  "versionName": "1.9.4",
+  "releaseDate": "2026-10-23",
+  "showAsSheet": false,
+  "sections": [
+    {
+      "type": "NEW",
+      "bullets": [
+        "Chia sẻ bản ghi chẩn đoán và báo cáo lỗi mới nhất từ nhà phát triển Tweaks và chẩn đoán."
+      ]
+    },
+    {
+      "type": "FIXED",
+      "bullets": [
+        "Phần bổ sung trong cổ điển không còn đóng băng cho ứng dụng đã cài đặt.",
+        "Đọc các bảng tính, như các nhóm và mạng lưới hỗ trợ, không còn là mật mã nữa.",
+        "Bỏ qua ứng dụng nhập khẩu sao lưu không có trên điện thoại này thay vì hiển thị chúng đã được cài đặt.",
+        "Một danh sách thả rỗng được đánh dấu trên GitHub trước khi một kho cho thấy \"Không thả\".",
+        "Nút Cập nhật hiển thị ngay sau khi kiểm tra cập nhật và mở bản phát hành mới.",
+        "Tự động, bây giờ cũng bao gồm các ghi chú phát hành sau khi bạn chuyển kênh hoặc ứng dụng, hoặc thử lại.",
+        "Trực tiếp GitHub luôn được cung cấp trong danh sách tải về gương.",
+        "Kiểm tra chữ ký trước khi cập nhật tin tức sau khi cập nhật ứng dụng bên ngoài Komi Store.",
+        "Mở kho hàng với một danh sách giải phóng rất dài, giống như hộp hát, không còn phá hỏng ứng dụng nữa."
+      ]
+    }
+  ]
+}

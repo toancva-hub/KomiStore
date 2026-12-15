@@ -1,0 +1,33 @@
+{
+  "versionCode": 19,
+  "versionName": "1.9.0",
+  "releaseDate": "2026-05-23",
+  "showAsSheet": true,
+  "sections": [
+    {
+      "type": "NEW",
+      "bullets": [
+        "Thiết kế thái quá — kỹ thuật in chữ cái mới, ứng dụng anh hùng trên chi tiết, thiết kế lại thẻ nhà với các hình nền, thực đơn kiểu Apple, và một thư viện mới với một băng cờ cập nhật và một phần 'sẵn sàng cài đặt'.",
+        "Bảng bố trí hai bảng — Nhà, Tìm kiếm và Thư viện giữ danh sách bên trái và mở repo bên phải; kéo chia nhỏ để thay đổi kích thước.",
+        "Các trang nội bộ — Về và những gì mới hiện nay trượt trong như màn hình tận tụy với hành động của riêng họ, và ở bên trong ô bên phải trên bảng.",
+        "Quả táo thật và biểu tượng chim cánh cụt cho chỉ thị nền tảng macOS và Linux qua thẻ và danh sách.",
+        "Màn hình nền nhớ kích thước cửa sổ, vị trí, và tối đa hóa trạng thái của bạn qua việc khởi động; các cửa sổ mới mở ra trung tâm thay vì ở góc trên bên trái.",
+        "Liên kết một ứng dụng đã cài đặt bây giờ cũng tương ứng với tái sao của bạn — 'Scan GitHb Apps sups bề mặt tái tạo bạn đã tự động đóng vai trò gợi ý, vì vậy bạn hiếm khi cần dán một URL."
+      ]
+    },
+    {
+      "type": "FIXED",
+      "bullets": [
+        "Phiên bản tìm kiếm hiện nay cho thấy mỗi nền tảng một người lắp đặt lại tàu, không chỉ là người có điểm cuối liệt kê nó.",
+        "Hàng thẻ mới không còn bao gồm thẻ giải phóng dài thành cột ngày một chiều dọc.",
+        "Việc kiểm tra tổng hợp sai khi một gương hoạt động — cố định cuộc chạy đua giữa gương và việc tải xuống cùng một tập tin đích.",
+        "Windows 11 thanh tiêu đề bây giờ trùng với chế độ tối thay vì nằm trắng rõ ràng.",
+        "Name",
+        "Liên kết một ứng dụng đã cài đặt vào một retHub ngay bây giờ hiển thị 'Update to X' khi phiên bản đã cài đặt cũ hơn, thay vì đánh lừa 'Install vX' cho đến khi kiểm tra mới.",
+        "Ngăn kéo bên màn hình hiện thời hiển thị biểu tượng Komi Store thật thay vì một bộ giữ chỗ « G ».",
+        "Chiều rộng nội dung màn hình (nhà, Chi tiết, Mồm) hiện nay cân bằng thành một phần của cửa sổ — Compact / mở rộng / mở rộng để theo dõi kích cỡ thay vì bị bao phủ theo chiều rộng cố định điểm ảnh.",
+        "Name (Fedora 43, Ubuntu 26.04, Debian 13, Bazzite) — AppImage, deb, rpm, và Arch bây giờ xây dựng qua bệ phóng bị hỏng và bắt đầu JVM trực tiếp."
+      ]
+    }
+  ]
+}

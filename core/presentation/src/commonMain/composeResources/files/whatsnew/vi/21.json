@@ -1,0 +1,23 @@
+{
+  "versionCode": 21,
+  "versionName": "1.9.2",
+  "releaseDate": "2026-06-25",
+  "showAsSheet": true,
+  "sections": [
+    {
+      "type": "NEW",
+      "bullets": [
+        "Thẻ khám phá mới — một phần mềm mới được cài đặt cho nền tảng của bạn. Nó làm tươi mát mỗi ngày vì vậy luôn luôn có một cái gì đó mới, và nhiều hơn khi bạn cuộn.",
+        "Thanh New Top Charts - xem những gì đang diễn ra, chỉ ra, và phổ biến nhất, xếp hạng trên toàn bộ cửa hàng."
+      ]
+    },
+    {
+      "type": "FIXED",
+      "bullets": [
+        "Ứng dụng tải về bây giờ tự động chọn một tòa nhà phù hợp với CPU của thiết bị (như a bậc 64) thay vì mặc định là một APK phổ biến hơn.",
+        "Cố định việc ký GitHub trên Windows — ứng dụng màn hình nền bây giờ mở và hoàn tất đăng nhập sau khi bạn cho phép trong trình duyệt.",
+        "Cố định ứng dụng không được khởi chạy từ trình đơn trên một số thiết lập Linux (như Arch/ KDE) gây ra bởi một tên máy tính bị cắt sai."
+      ]
+    }
+  ]
+}

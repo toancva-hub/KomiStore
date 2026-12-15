@@ -1,0 +1,47 @@
+{
+  "versionCode": 18,
+  "versionName": "1.8.3",
+  "releaseDate": "2026-05-14",
+  "showAsSheet": true,
+  "sections": [
+    {
+      "type": "NEW",
+      "bullets": [
+        "Name Dán một địa chỉ URL Codeberg /Forgejo hoặc thêm một máy chủ tự chủ dưới mạng Tweaks  vội. Chi tiết, cài đặt, cập nhật, tìm kiếm — tất cả đều có kết nối.",
+        "macOS cài đặt thông qua Homebrew tap:`brew install --cask github-store`.",
+        "Ký tên vào đó với GitHub sử dụng dòng chảy web tiêu chuẩn - không có mã 8 chữ số.",
+        "Tất cả các prefs + ủy nhiệm AES-256-GCM được mã hóa thông qua KSafe ( thiếu phần cứng của Keytore trên Andie). Migrates khởi hành lần đầu tiên.",
+        "Thêm một cách nhanh chóng.jsedelivr.net gương cho garyd GitHub.",
+        "Hãy kết hợp liên minh người máy với nhau — cờ hiệu giải thích tại sao."
+      ]
+    },
+    {
+      "type": "FIXED",
+      "bullets": [
+        "@ info/ rich",
+        "Tên máy 12 nút tìm kiếm bàn phím hoạt động trên đường IME của Trung Quốc.",
+        "Phản hồi được liên kết bên ngoài cho thấy cờ hiệu trên chi tiết với một-tap unlink.",
+        "Đăng nhập mở địa chỉ URL mã thiết bị đầy đủ + sao chép",
+        "An- ga- ri 16 / Từ Thiết lập + tải xuống — rơi trở lại kho bên trong.",
+        "Magisk / KernelSU / Anatch phát hiện trên Ando 13+ (SELinux-maked do thám).",
+        "nhãn có pined-variant redates — không có beta/c qualifier cũ.",
+        "ĐỌCME / eppels giữ vị trí cuộn qua bộ xem"
+      ]
+    },
+    {
+      "type": "IMPROVED",
+      "bullets": [
+        "Liên kết thủ công kiểu tờ bằng cách cài đặt nguồn (F-Dero / Ottanium đầu tiên, hệ thống cập nhật cuối cùng) với chip nguồn trên mỗi ứng dụng.",
+        "Phù hợp thông minh cho thấy xếp hạng qua GitHub + Codeberg + mô phỏng tùy chỉnh.",
+        "Cảnh báo GFM callouts (Noe / tip / a important / warning / sight) Hiển thị như những lá bài tô điểm.",
+        "Emmoji short codes —:ropet:  vội vàng (~ 2050 được bao phủ).",
+        "Hình ảnh SVG được vẽ bản địa. Hình ảnh nhận thức chủ đề tôn trọng ánh sáng/tối. Trình duyệt UA không chặn các phù hiệu CDN-hotlinked.",
+        "Bộ mã chặn chiếu sáng cú pháp (Kotlin / Java / Python / JS/TS / Rust / C# / Ruby / Shell, chủ đề-ware).",
+        "Đánh dấu — chặn HTML",
+        "Có khả năng chấp nhận « <details> đóng vai trò là tap-to-up và card. Nhãn / Hàng ảnh nút",
+        "Sự tương thích bằng tay sẽ tin tưởng phiên bản của bạn — không tải xuống để xác minh.",
+        "Một số kiến thức phân loại trong thư viện - cài đặt, Starred, Favourites mỗi người nhớ sự lựa chọn của mình."
+      ]
+    }
+  ]
+}

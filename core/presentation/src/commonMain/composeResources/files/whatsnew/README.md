@@ -25,7 +25,7 @@ The current locale is supplied by `LocalizationManager.getCurrentLanguageCode()`
 override exposed in Tweaks, not just the OS locale.
 
 Existing locale folders: `ar`, `bn`, `es`, `fr`, `hi`, `it`, `ja`, `ko`, `pl`,
-`ru`, `tr`, `zh-CN`.
+`ru`, `tr`, `vi`, `zh-CN`.
 
 ## Schema
 

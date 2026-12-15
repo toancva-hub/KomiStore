@@ -1,0 +1,33 @@
+{
+  "versionCode": 15,
+  "versionName": "1.8.0",
+  "releaseDate": "2026-05-01",
+  "showAsSheet": true,
+  "sections": [
+    {
+      "type": "NEW",
+      "bullets": [
+        "Hậu phương của Komi Store — lỗ tai, tìm kiếm và khám phá ở Trung Quốc.",
+        "Thư viện Nhập — tự động phát hiện ứng dụng GitHub bạn đã có trên thiết bị.",
+        "Tải về hệ thống gương — đua đa nguồn cộng với việc tìm kiếm Slf-256.",
+        "Truy cập cá nhân Token cho mạng chặn dòng chảy OAuth."
+      ]
+    },
+    {
+      "type": "IMPROVED",
+      "bullets": [
+        "Gửi tin phản hồi tới bên nguyên - báo cáo lỗi, đặc điểm ý tưởng, yêu cầu thay đổi.",
+        "Con chip trước khi giải phóng kênh cộng với cuộn phim \"rud to stable\" trong chi tiết.",
+        "Arch Linux bản địa pkg.tar.zst gói cùng với deb, rpm, và AppImage."
+      ]
+    },
+    {
+      "type": "FIXED",
+      "bullets": [
+        "Linux Desktop không còn âm thầm lau chùi thiết lập và thư viện khi khởi động lại.",
+        "Nhiều cách lựa chọn khác nhau bây giờ được vinh dự — chọn các biến thể cài đặt mà không bị đè.",
+        "Lỗi khả năng truy cập McOS được cố định qua Multiplatform 1.10.3."
+      ]
+    }
+  ]
+}

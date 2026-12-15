@@ -1,0 +1,30 @@
+{
+  "versionCode": 16,
+  "versionName": "1.8.1",
+  "releaseDate": "2026-05-03",
+  "showAsSheet": true,
+  "sections": [
+    {
+      "type": "NEW",
+      "bullets": [
+        "Kiểm tra hệ thống bên trong bất kỳ bản phát hành nào trước khi cài đặt.",
+        "Dhizuku im lặng cài đặt — đi qua OEM cài đặt dấu ấn trên máy Tiểu Bình, OPPO, vivo, Huawei thông qua ông chủ thiết bị.",
+        "Thư viện của bạn được xuất khẩu và xuất khẩu từ Otainium.",
+        "Thêm từ các ngôi sao sao cao cấp - tái tạo bề mặt APK từ ngôi sao GitHub của bạn."
+      ]
+    },
+    {
+      "type": "IMPROVED",
+      "bullets": [
+        "Số lượng và giấy phép mở bây giờ được hiển thị cho tất cả mọi người, bao gồm cả những người dùng đã ký tên — nguồn gốc từ hậu phương, không phải chi phí chỉ tiêu GitHub.",
+        "Kiểm tra cập nhật nền có thể tắt hoàn toàn — tiết kiệm pin nếu bạn muốn tự kiểm tra cập nhật."
+      ]
+    },
+    {
+      "type": "FIXED",
+      "bullets": [
+        "Hiệu ứng thủy tinh lỏng bị loại bỏ — ảnh tượng trong chế độ tối có thể trở nên vô hình đối với quá trình trong suốt. Sạch sẽ hơn, giao thông ngầm cao hơn ở khắp mọi nơi."
+      ]
+    }
+  ]
+}

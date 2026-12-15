@@ -1,0 +1,31 @@
+{
+  "versionCode": 20,
+  "versionName": "1.9.1",
+  "releaseDate": "2026-06-01",
+  "showAsSheet": true,
+  "sections": [
+    {
+      "type": "NEW",
+      "bullets": [
+        "Duyệt các vấn đề của kho phần mềm mà không để lại ứng dụng — bộ lọc mở hay đóng, xem nhãn trong nháy mắt, và mở các mạch đầy đủ với chú thích, hình ảnh và Markdown.",
+        "Trang an ninh hàng đầu mới được xuất bản... các cố vấn an ninh với phù hiệu nghiêm ngặt, cộng với chính sách bí mật của dự án.",
+        "Ký để tương tác trực tiếp — ngôi sao một bản sao, lời bình luận về các vấn đề, những vấn đề mới được giải quyết, và phản ứng với  vội vàng.",
+        "Duyệt yêu cầu kéo kho với bộ lọc mở và đóng.",
+        "Điểm tắt màn hình chính của người máy — ấn vào biểu tượng ứng dụng để nhảy thẳng đến Tìm kiếm, Thư viện của bạn, Favourites, hoặc gần đây được xem, và kéo bất cứ ai trong số họ ra như là một biểu tượng phóng hỏa đứng một.",
+        "Nhập bất kỳ kho lưu trữ của người dùng GitHub nào vào bộ nhớ yêu thích của bạn, không cần đăng nhập. Mở Favourites, gõ vào biểu tượng người mới, gõ tên người dùng, và thêm vào số bạn muốn.",
+        "Bây giờ bạn có thể chọn và sao chép tên, mô tả, và thống kê trên trang chi tiết của kho chứa — ấn bản để sao chép và tìm kiếm ở nơi khác.",
+        "Windows: hiện có một phiên bản xách tay — mở nó ra và chạy Komi-Store. trực tiếp, không cần cài đặt.",
+        "Màn hình nền: một thanh trình đơn có nhiều hàng đầu hơn — tập tin và trình đơn Go cho phép bạn nhảy vào nhà, tìm kiếm, thư viện, Favourites, hoặc gần đây được xem, thiết lập mở, hoặc nghỉ, ngay từ trình đơn."
+      ]
+    },
+    {
+      "type": "FIXED",
+      "bullets": [
+        "Debian 12 / Ubuntu 22.04 bây giờ có thể cài đặt lại .deb — gói không còn yêu cầu thời gian 64 'libang2t64' / 'lipng16-16t64' chỉ tồn tại trên thư viện Debian 13+, do đó, một .debb cài đặt qua mỗi thế hệ Debian.",
+        "Bảng hiệu màn hình không còn bị mắc kẹt trong việc “đợi lệnh... cho phép — nếu trình duyệt không quay trở lại, thì bây giờ nó sẽ tăng gấp đôi để bạn có thể thử lại hoặc chuyển sang mã hoặc vật tượng trưng.",
+        "Windows: “Các liên kết mở bằng tiếng Komi Store hiện nay mở ứng dụng này một cách đáng tin cậy — bộ quản lý githubstore được đăng ký một cách mạnh mẽ hơn và tái đăng ký sau khi cập nhật, vì thế các liên kết không còn thất bại với“ không còn có ứng dụng nào liên quan đến tiếng lạ.",
+        "McOS: ứng dụng này không còn thoát bất ngờ khi bạn mở hồ sơ hoặc chuyển đổi giữa các cửa sổ."
+      ]
+    }
+  ]
+}
