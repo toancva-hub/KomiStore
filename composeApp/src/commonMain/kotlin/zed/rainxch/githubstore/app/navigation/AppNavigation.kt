@@ -91,6 +91,11 @@ import zed.rainxch.tweaks.presentation.skipped.SkippedUpdatesRoot
 import zed.rainxch.core.presentation.components.bars.KomiTabCardState
 import zed.rainxch.core.presentation.components.bars.LocalTabCardSlot
 import zed.rainxch.core.presentation.personality.ClassicPersonality
+import zed.rainxch.core.presentation.locals.LocalDescriptionTranslator
+import zed.rainxch.githubstore.app.translation.CachedDescriptionTranslator
+import zed.rainxch.details.domain.repository.TranslationRepository
+import zed.rainxch.core.domain.repository.TweaksRepository
+import org.koin.compose.koinInject
 
 @Composable
 fun AppNavigation(
@@ -105,7 +110,15 @@ fun AppNavigation(
     val announcementsViewModel = koinViewModel<AnnouncementsViewModel>()
     val announcementsUnreadCount by announcementsViewModel.unreadCount.collectAsStateWithLifecycle()
 
+    val tweaksRepositoryForTranslation = koinInject<TweaksRepository>()
+    val translationRepositoryForCards = koinInject<TranslationRepository>()
+    val descriptionTranslator =
+        remember(tweaksRepositoryForTranslation, translationRepositoryForCards) {
+            CachedDescriptionTranslator(tweaksRepositoryForTranslation, translationRepositoryForCards)
+        }
+
     CompositionLocalProvider(
+        LocalDescriptionTranslator provides descriptionTranslator,
         LocalScrollbarEnabled provides isScrollbarEnabled,
         LocalContentWidth provides contentWidth,
     ) {

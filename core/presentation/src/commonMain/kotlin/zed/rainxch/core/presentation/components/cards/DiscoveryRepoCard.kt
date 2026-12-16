@@ -17,6 +17,8 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.produceState
+import zed.rainxch.core.presentation.locals.LocalDescriptionTranslator
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -64,12 +66,21 @@ fun DiscoveryRepoCard(
     val longPress =
         onLongPress ?: if (onHideClick != null) ({ showActions = true }) else null
 
+    val originalDescription = repo.description.orEmpty()
+    val descriptionTranslator = LocalDescriptionTranslator.current
+    val displayDescription by produceState(originalDescription, originalDescription, descriptionTranslator) {
+        value = originalDescription
+        if (descriptionTranslator != null && originalDescription.isNotBlank()) {
+            descriptionTranslator.translate(originalDescription)?.let { value = it }
+        }
+    }
+
     KomiRepoCard(
         name = repo.name,
         owner = repo.owner.login,
         imageUrl = repo.owner.avatarUrl,
         language = repo.language.orEmpty(),
-        description = repo.description.orEmpty(),
+        description = displayDescription,
         platforms = platforms,
         stars = repo.stargazersCount,
         downloads = repo.downloadCount.coerceAtMost(Int.MAX_VALUE.toLong()).toInt(),
